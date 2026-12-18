@@ -12,11 +12,9 @@ We've also found that Node has the best cross-platform support of any language w
 
 Node has the best support for our [plugins](plugins.md) model. Plugins are a way to share code between CLIs, to modularize a CLI's codebase, and to allow users to add functionality to an existing CLI. With Node, we can have separate dependency versions sitting alongside one another. As a result, if you want to release an update to a dependency in one plugin, it doesn't affect how another plugin works. oclif takes this to an extreme so that even flag parsing is done at the individual plugin level. For example, if we ever want to make a breaking change to flag parsing (don't worry, we don't intend to!), you can update just one plugin and keep the old behavior in other plugins. This feature is very helpful for large CLI codebases where you want to migrate to new code slowly.
 
-## How can I create a single binary CLI, like with Go? 
+## How can I create a single binary CLI, like with Go?
 
-Use [pkg](https://github.com/zeit/pkg). Make sure you add the commands and other source files by setting `pkg.scripts: "./lib/**/*.js"` in `package.json`.
-
-In Salesforce CLI, however, we prefer to ship a tarball and various installers that have Node baked in. Use `oclif pack` to create a set of tarballs for different platforms with Node built in. You probably must use [@oclif/plugin-update](https://github.com/oclif/plugin-update) in your CLI, otherwise the users won't have a way to update the CLI from the tarball without reinstalling it.
+oclif does not provide a command that bundles your CLI into a single executable. If your goal is to let users run the CLI without installing Node.js separately, use `oclif pack tarballs` to create platform-specific archives that include Node.js. See [Standalone tarballs](releasing.md#standalone-tarballs) for packaging and distribution.
 
 ## Should I use TypeScript or JavaScript?
 
